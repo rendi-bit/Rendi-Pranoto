@@ -31,7 +31,7 @@ public class PanelLaporan extends JPanel {
     public PanelLaporan() {
         setLayout(new BorderLayout(15, 15));
         setBorder(BorderFactory.createEmptyBorder(20, 25, 20, 25));
-        setBackground(new Color(248, 250, 252));
+        setBackground(new Color(255, 248, 248));
 
         // ===== Filter tanggal =====
         txtDari.setText(LocalDate.now().toString());
@@ -40,10 +40,20 @@ public class PanelLaporan extends JPanel {
         txtSampai.setPreferredSize(new Dimension(110, 32));
 
         JButton btnTampil = new JButton("Tampilkan Data");
+        btnTampil.setBackground(new Color(127, 29, 29));
+        btnTampil.setForeground(Color.WHITE);
+        btnTampil.setFont(new Font("Segoe UI", Font.BOLD, 12));
+
         JButton btnHariIni = new JButton("Hari Ini");
+        btnHariIni.setBackground(new Color(254, 242, 242));
+        btnHariIni.setForeground(new Color(127, 29, 29));
+
         JButton btnBulanIni = new JButton("Bulan Ini");
+        btnBulanIni.setBackground(new Color(254, 242, 242));
+        btnBulanIni.setForeground(new Color(127, 29, 29));
+
         JButton btnCetak = new JButton("Cetak Laporan PDF");
-        btnCetak.setBackground(new Color(37, 99, 235));
+        btnCetak.setBackground(new Color(220, 38, 38)); // Crimson Red
         btnCetak.setForeground(Color.WHITE);
         btnCetak.setFont(new Font("Segoe UI", Font.BOLD, 12));
         btnCetak.setFocusPainted(false);
@@ -69,7 +79,7 @@ public class PanelLaporan extends JPanel {
         JPanel cardFilter = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 8));
         cardFilter.setBackground(Color.WHITE);
         cardFilter.setBorder(BorderFactory.createCompoundBorder(
-                BorderFactory.createLineBorder(new Color(226, 232, 240), 1),
+                BorderFactory.createLineBorder(new Color(254, 202, 202), 1),
                 BorderFactory.createEmptyBorder(6, 12, 6, 12)));
 
         cardFilter.add(new JLabel("Periode Dari :"));
@@ -82,13 +92,13 @@ public class PanelLaporan extends JPanel {
         cardFilter.add(btnCetak);
 
         // ===== Kartu Ringkasan Modern (KPI Cards) =====
-        JPanel cardPendapatan = buatKpiCard("TOTAL PENDAPATAN PERIODE INI", lblPendapatan, new Color(2, 132, 199), new Color(240, 249, 255));
-        JPanel cardJumlah = buatKpiCard("JUMLAH TRANSAKSI TERCATAT", lblJumlah, new Color(16, 185, 129), new Color(236, 253, 245));
+        JPanel cardPendapatan = buatKpiCard("TOTAL PENDAPATAN PERIODE INI", lblPendapatan, new Color(220, 38, 38), new Color(254, 242, 242));
+        JPanel cardJumlah = buatKpiCard("JUMLAH TRANSAKSI TERCATAT", lblJumlah, new Color(127, 29, 29), new Color(254, 242, 242));
 
         lblPendapatan.setFont(new Font("Segoe UI", Font.BOLD, 22));
-        lblPendapatan.setForeground(new Color(2, 132, 199));
+        lblPendapatan.setForeground(new Color(185, 28, 28));
         lblJumlah.setFont(new Font("Segoe UI", Font.BOLD, 22));
-        lblJumlah.setForeground(new Color(16, 185, 129));
+        lblJumlah.setForeground(new Color(127, 29, 29));
 
         JPanel ringkasan = new JPanel(new GridLayout(1, 2, 18, 0));
         ringkasan.setOpaque(false);
@@ -102,12 +112,27 @@ public class PanelLaporan extends JPanel {
 
         // ===== Dua tabel =====
         JScrollPane spPenjualan = new JScrollPane(buatTabel(modelPenjualan));
-        spPenjualan.setBorder(BorderFactory.createTitledBorder("Riwayat Penjualan"));
+        spPenjualan.setBackground(Color.WHITE);
+        spPenjualan.setBorder(BorderFactory.createTitledBorder(
+                BorderFactory.createLineBorder(new Color(254, 202, 202), 1),
+                "Riwayat Penjualan",
+                javax.swing.border.TitledBorder.LEFT,
+                javax.swing.border.TitledBorder.TOP,
+                new Font("Segoe UI", Font.BOLD, 13),
+                new Color(127, 29, 29)));
 
         JScrollPane spTerlaris = new JScrollPane(buatTabel(modelTerlaris));
-        spTerlaris.setBorder(BorderFactory.createTitledBorder("Barang Terlaris (10 teratas)"));
+        spTerlaris.setBackground(Color.WHITE);
+        spTerlaris.setBorder(BorderFactory.createTitledBorder(
+                BorderFactory.createLineBorder(new Color(254, 202, 202), 1),
+                "Barang Terlaris (10 teratas)",
+                javax.swing.border.TitledBorder.LEFT,
+                javax.swing.border.TitledBorder.TOP,
+                new Font("Segoe UI", Font.BOLD, 13),
+                new Color(127, 29, 29)));
 
-        JPanel tengah = new JPanel(new GridLayout(1, 2, 10, 0));
+        JPanel tengah = new JPanel(new GridLayout(1, 2, 14, 0));
+        tengah.setOpaque(false);
         tengah.add(spPenjualan);
         tengah.add(spTerlaris);
 
@@ -129,12 +154,12 @@ public class PanelLaporan extends JPanel {
         JPanel card = new JPanel(new BorderLayout(10, 5));
         card.setBackground(Color.WHITE);
         card.setBorder(BorderFactory.createCompoundBorder(
-                BorderFactory.createLineBorder(new Color(226, 232, 240), 1),
+                BorderFactory.createLineBorder(new Color(254, 202, 202), 1),
                 BorderFactory.createEmptyBorder(12, 16, 12, 16)));
 
         JLabel lblJ = new JLabel(judul);
         lblJ.setFont(new Font("Segoe UI", Font.BOLD, 11));
-        lblJ.setForeground(new Color(100, 116, 139));
+        lblJ.setForeground(new Color(153, 27, 27));
 
         JPanel isi = new JPanel(new GridLayout(2, 1, 0, 4));
         isi.setOpaque(false);

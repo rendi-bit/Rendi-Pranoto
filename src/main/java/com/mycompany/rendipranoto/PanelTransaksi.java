@@ -45,24 +45,24 @@ public class PanelTransaksi extends JPanel {
     public PanelTransaksi() {
         setLayout(new BorderLayout(15, 15));
         setBorder(BorderFactory.createEmptyBorder(20, 25, 20, 25));
-        setBackground(new Color(248, 250, 252));
+        setBackground(new Color(255, 248, 248));
 
         // ===== Panel Pilih Barang (Atas) =====
         JPanel cardPilih = new JPanel(new BorderLayout(10, 10));
         cardPilih.setBackground(Color.WHITE);
         cardPilih.setBorder(BorderFactory.createCompoundBorder(
-                BorderFactory.createLineBorder(new Color(226, 232, 240), 1),
+                BorderFactory.createLineBorder(new Color(254, 202, 202), 1),
                 BorderFactory.createEmptyBorder(15, 18, 15, 18)));
 
         JLabel lblTitlePilih = new JLabel("Pilih Barang & Masukkan ke Keranjang Belanja");
         lblTitlePilih.setFont(new Font("Segoe UI", Font.BOLD, 14));
-        lblTitlePilih.setForeground(new Color(15, 23, 42));
+        lblTitlePilih.setForeground(new Color(127, 29, 29));
 
         JPanel barPilih = new JPanel(new FlowLayout(FlowLayout.LEFT, 12, 0));
         barPilih.setOpaque(false);
 
         JButton btnTambah = new JButton("+ Tambah ke Keranjang");
-        btnTambah.setBackground(new Color(37, 99, 235));
+        btnTambah.setBackground(new Color(220, 38, 38)); // Crimson Red
         btnTambah.setForeground(Color.WHITE);
         btnTambah.setFont(new Font("Segoe UI", Font.BOLD, 12));
         btnTambah.setCursor(new Cursor(Cursor.HAND_CURSOR));
@@ -86,7 +86,7 @@ public class PanelTransaksi extends JPanel {
         tabel.getColumnModel().getColumn(0).setMaxWidth(60);
 
         JScrollPane scrollKeranjang = new JScrollPane(tabel);
-        scrollKeranjang.setBorder(BorderFactory.createLineBorder(new Color(226, 232, 240), 1));
+        scrollKeranjang.setBorder(BorderFactory.createLineBorder(new Color(254, 202, 202), 1));
 
         JPanel tabelWrapper = new JPanel(new BorderLayout(0, 8));
         tabelWrapper.setOpaque(false);
@@ -95,10 +95,10 @@ public class PanelTransaksi extends JPanel {
         infoKeranjang.setOpaque(false);
         JLabel lblHeaderTabel = new JLabel("Daftar Item Belanjaan Pelanggan");
         lblHeaderTabel.setFont(new Font("Segoe UI", Font.BOLD, 14));
-        lblHeaderTabel.setForeground(new Color(15, 23, 42));
+        lblHeaderTabel.setForeground(new Color(127, 29, 29));
 
         lblJumlahItem.setFont(new Font("Segoe UI", Font.BOLD, 12));
-        lblJumlahItem.setForeground(new Color(71, 85, 105));
+        lblJumlahItem.setForeground(new Color(153, 27, 27));
 
         infoKeranjang.add(lblHeaderTabel, BorderLayout.WEST);
         infoKeranjang.add(lblJumlahItem, BorderLayout.EAST);
@@ -110,7 +110,7 @@ public class PanelTransaksi extends JPanel {
         JPanel cardCheckout = new JPanel(new BorderLayout(15, 10));
         cardCheckout.setBackground(Color.WHITE);
         cardCheckout.setBorder(BorderFactory.createCompoundBorder(
-                BorderFactory.createLineBorder(new Color(226, 232, 240), 1),
+                BorderFactory.createLineBorder(new Color(254, 202, 202), 1),
                 BorderFactory.createEmptyBorder(15, 20, 15, 20)));
 
         txtBayar.setFont(new Font("Segoe UI", Font.BOLD, 16));
@@ -124,7 +124,7 @@ public class PanelTransaksi extends JPanel {
         });
 
         lblTotal.setFont(new Font("Segoe UI", Font.BOLD, 24));
-        lblTotal.setForeground(new Color(2, 132, 199)); // Modern Cyan
+        lblTotal.setForeground(new Color(185, 28, 28)); // Crimson Red
 
         lblKembali.setFont(new Font("Segoe UI", Font.BOLD, 22));
         lblKembali.setForeground(new Color(16, 185, 129)); // Emerald Green
@@ -132,14 +132,14 @@ public class PanelTransaksi extends JPanel {
         JPanel kpiBayar = new JPanel(new GridLayout(1, 3, 20, 0));
         kpiBayar.setOpaque(false);
 
-        kpiBayar.add(buatKasirWidget("TOTAL TAGIHAN", lblTotal, new Color(2, 132, 199)));
+        kpiBayar.add(buatKasirWidget("TOTAL TAGIHAN", lblTotal, new Color(185, 28, 28)));
         
         // Input Bayar Widget
         JPanel widgetBayar = new JPanel(new BorderLayout(8, 4));
         widgetBayar.setOpaque(false);
         JLabel lblB = new JLabel("UANG BAYAR (RP) :");
         lblB.setFont(new Font("Segoe UI", Font.BOLD, 11));
-        lblB.setForeground(new Color(100, 116, 139));
+        lblB.setForeground(new Color(127, 29, 29));
         widgetBayar.add(lblB, BorderLayout.NORTH);
         widgetBayar.add(txtBayar, BorderLayout.CENTER);
         kpiBayar.add(widgetBayar);
@@ -148,18 +148,20 @@ public class PanelTransaksi extends JPanel {
 
         // Tombol Checkout
         JButton btnHapusItem = new JButton("Hapus Item Terpilih");
-        btnHapusItem.setBackground(new Color(239, 68, 68));
+        btnHapusItem.setBackground(new Color(127, 29, 29));
         btnHapusItem.setForeground(Color.WHITE);
         btnHapusItem.setCursor(new Cursor(Cursor.HAND_CURSOR));
 
-        JButton btnSimpan = new JButton("PROSES & CETAK TRANSAKSI (SIMPAN)");
-        btnSimpan.setBackground(new Color(16, 185, 129));
+        JButton btnSimpan = new JButton("PROSES & SIMPAN TRANSAKSI");
+        btnSimpan.setBackground(new Color(220, 38, 38)); // Crimson Primary
         btnSimpan.setForeground(Color.WHITE);
         btnSimpan.setFont(new Font("Segoe UI", Font.BOLD, 13));
         btnSimpan.setCursor(new Cursor(Cursor.HAND_CURSOR));
-        btnSimpan.setPreferredSize(new Dimension(300, 38));
+        btnSimpan.setPreferredSize(new Dimension(280, 38));
 
         JButton btnBatal = new JButton("Batal / Kosongkan");
+        btnBatal.setBackground(new Color(254, 242, 242));
+        btnBatal.setForeground(new Color(127, 29, 29));
         btnBatal.setCursor(new Cursor(Cursor.HAND_CURSOR));
 
         btnHapusItem.addActionListener(e -> hapusItem());

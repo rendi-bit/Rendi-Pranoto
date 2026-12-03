@@ -18,15 +18,15 @@ public class TableCustomizer {
         table.setFont(new Font("Segoe UI", Font.PLAIN, 13));
         table.setShowGrid(false);
         table.setIntercellSpacing(new Dimension(0, 0));
-        table.setSelectionBackground(new Color(224, 242, 254)); // Light Blue Selection
-        table.setSelectionForeground(new Color(15, 23, 42));    // Dark Slate Text
+        table.setSelectionBackground(new Color(254, 226, 226)); // Soft Rose Selection
+        table.setSelectionForeground(new Color(69, 10, 10));    // Deep Maroon Text
 
-        // Styling Header Tabel (Dark Slate Elegan)
+        // Styling Header Tabel (Deep Crimson Elegan)
         JTableHeader header = table.getTableHeader();
         header.setPreferredSize(new Dimension(0, 36));
         header.setFont(new Font("Segoe UI", Font.BOLD, 12));
         header.setOpaque(false);
-        header.setBackground(new Color(30, 41, 59)); // Slate 800
+        header.setBackground(new Color(127, 29, 29)); // Crimson 900
         header.setForeground(Color.WHITE);
         header.setReorderingAllowed(false);
 
@@ -36,15 +36,14 @@ public class TableCustomizer {
                     JTable table, Object value, boolean isSelected, boolean hasFocus, int row, int column) {
                 JLabel lbl = (JLabel) super.getTableCellRendererComponent(table, value, isSelected, hasFocus, row, column);
                 lbl.setOpaque(true);
-                lbl.setBackground(new Color(30, 41, 59));
+                lbl.setBackground(new Color(127, 29, 29)); // Crimson 900
                 lbl.setForeground(Color.WHITE);
                 lbl.setFont(new Font("Segoe UI", Font.BOLD, 12));
                 lbl.setBorder(BorderFactory.createCompoundBorder(
-                        BorderFactory.createMatteBorder(0, 0, 2, 1, new Color(51, 65, 85)),
+                        BorderFactory.createMatteBorder(0, 0, 2, 1, new Color(220, 38, 38)),
                         BorderFactory.createEmptyBorder(0, 10, 0, 10)
                 ));
 
-                // Alignment untuk kolom angka/rupiah/omzet/total
                 String colName = table.getColumnName(column).toLowerCase();
                 if (colName.contains("total") || colName.contains("bayar") || colName.contains("kembali")
                         || colName.contains("harga") || colName.contains("omzet") || colName.contains("terjual")
@@ -66,38 +65,46 @@ public class TableCustomizer {
                     JTable table, Object value, boolean isSelected, boolean hasFocus, int row, int column) {
                 JLabel c = (JLabel) super.getTableCellRendererComponent(table, value, isSelected, hasFocus, row, column);
                 c.setOpaque(true);
+                c.setFont(new Font("Segoe UI", Font.PLAIN, 13));
 
                 if (isSelected) {
-                    c.setBackground(new Color(224, 242, 254)); // Selected row
-                    c.setForeground(new Color(15, 23, 42));
+                    c.setBackground(new Color(254, 226, 226)); // Rose 100
+                    c.setForeground(new Color(69, 10, 10));
                 } else {
-                    // Zebra striping selang-seling halus
                     if (row % 2 == 0) {
                         c.setBackground(Color.WHITE);
                     } else {
-                        c.setBackground(new Color(248, 250, 252)); // Slate 50 ultra-soft
+                        c.setBackground(new Color(255, 245, 245)); // Rose ultra-soft
                     }
-                    c.setForeground(new Color(51, 65, 85));
+                    c.setForeground(new Color(55, 48, 48));
                 }
 
                 // Border bawah halus di tiap baris
                 c.setBorder(BorderFactory.createCompoundBorder(
-                        BorderFactory.createMatteBorder(0, 0, 1, 0, new Color(241, 245, 249)),
+                        BorderFactory.createMatteBorder(0, 0, 1, 0, new Color(254, 226, 226)),
                         BorderFactory.createEmptyBorder(0, 10, 0, 10)
                 ));
 
-                // Alignment isi sel
                 String colName = table.getColumnName(column).toLowerCase();
                 if (colName.contains("total") || colName.contains("bayar") || colName.contains("kembali")
                         || colName.contains("harga") || colName.contains("omzet") || colName.contains("subtotal")) {
                     c.setHorizontalAlignment(RIGHT);
-                    // Warna teks aksen untuk total/omzet
-                    if (!isSelected && (colName.contains("total") || colName.contains("omzet"))) {
-                        c.setForeground(new Color(2, 132, 199)); // Cyan/Blue aksen
+                    if (!isSelected && (colName.contains("total") || colName.contains("omzet") || colName.contains("subtotal"))) {
+                        c.setForeground(new Color(185, 28, 28)); // Crimson 700 aksen
                         c.setFont(new Font("Segoe UI", Font.BOLD, 12));
                     }
                 } else if (colName.equals("id") || colName.equals("kode") || colName.contains("stok") || colName.contains("jumlah") || colName.contains("terjual")) {
                     c.setHorizontalAlignment(CENTER);
+                    if (!isSelected && colName.contains("stok") && value != null) {
+                        try {
+                            int stokVal = Integer.parseInt(value.toString().replaceAll("[^0-9-]", ""));
+                            if (stokVal <= 5) {
+                                c.setForeground(new Color(220, 38, 38));
+                                c.setFont(new Font("Segoe UI", Font.BOLD, 13));
+                            }
+                        } catch (NumberFormatException ignored) {
+                        }
+                    }
                 } else {
                     c.setHorizontalAlignment(LEFT);
                 }

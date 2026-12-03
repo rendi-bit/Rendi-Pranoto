@@ -35,18 +35,18 @@ public class PanelBarang extends JPanel {
     public PanelBarang() {
         setLayout(new BorderLayout(15, 15));
         setBorder(BorderFactory.createEmptyBorder(20, 25, 20, 25));
-        setBackground(new Color(248, 250, 252));
+        setBackground(new Color(255, 248, 248));
 
-        // ===== Kartu Form Input (Panel Putih Berbayang Halus) =====
+        // ===== Kartu Form Input (Panel Putih Beraksen Merah) =====
         JPanel formCard = new JPanel(new BorderLayout(10, 12));
         formCard.setBackground(Color.WHITE);
         formCard.setBorder(BorderFactory.createCompoundBorder(
-                BorderFactory.createLineBorder(new Color(226, 232, 240), 1),
+                BorderFactory.createLineBorder(new Color(254, 202, 202), 1),
                 BorderFactory.createEmptyBorder(18, 20, 18, 20)));
 
         JLabel lblFormTitle = new JLabel("Form Kelola Data Barang");
         lblFormTitle.setFont(new Font("Segoe UI", Font.BOLD, 15));
-        lblFormTitle.setForeground(new Color(15, 23, 42));
+        lblFormTitle.setForeground(new Color(127, 29, 29));
 
         JPanel formGrid = new JPanel(new GridLayout(2, 4, 12, 6));
         formGrid.setOpaque(false);
@@ -66,24 +66,26 @@ public class PanelBarang extends JPanel {
 
         // ===== Tombol Aksi =====
         JButton btnTambah = new JButton("+ Tambah Produk Baru");
-        btnTambah.setBackground(new Color(37, 99, 235));
+        btnTambah.setBackground(new Color(220, 38, 38)); // Crimson Red
         btnTambah.setForeground(Color.WHITE);
         btnTambah.setFont(new Font("Segoe UI", Font.BOLD, 12));
         btnTambah.setCursor(new Cursor(Cursor.HAND_CURSOR));
 
         JButton btnUbah = new JButton("Ubah Data");
-        btnUbah.setBackground(new Color(245, 158, 11));
+        btnUbah.setBackground(new Color(234, 88, 12)); // Coral Orange
         btnUbah.setForeground(Color.WHITE);
         btnUbah.setFont(new Font("Segoe UI", Font.BOLD, 12));
         btnUbah.setCursor(new Cursor(Cursor.HAND_CURSOR));
 
         JButton btnHapus = new JButton("Hapus Data");
-        btnHapus.setBackground(new Color(239, 68, 68));
+        btnHapus.setBackground(new Color(127, 29, 29)); // Dark Maroon
         btnHapus.setForeground(Color.WHITE);
         btnHapus.setFont(new Font("Segoe UI", Font.BOLD, 12));
         btnHapus.setCursor(new Cursor(Cursor.HAND_CURSOR));
 
         JButton btnBersih = new JButton("Bersihkan Form");
+        btnBersih.setBackground(new Color(254, 242, 242));
+        btnBersih.setForeground(new Color(127, 29, 29));
         btnBersih.setCursor(new Cursor(Cursor.HAND_CURSOR));
 
         btnTambah.addActionListener(e -> tambah());
@@ -108,7 +110,7 @@ public class PanelBarang extends JPanel {
         filterBar.setBorder(BorderFactory.createEmptyBorder(5, 2, 5, 2));
 
         lblInfoTotal.setFont(new Font("Segoe UI", Font.BOLD, 14));
-        lblInfoTotal.setForeground(new Color(30, 41, 59));
+        lblInfoTotal.setForeground(new Color(127, 29, 29));
 
         JPanel searchBox = new JPanel(new FlowLayout(FlowLayout.RIGHT, 8, 0));
         searchBox.setOpaque(false);
@@ -143,7 +145,7 @@ public class PanelBarang extends JPanel {
         });
 
         JScrollPane scrollTable = new JScrollPane(tabel);
-        scrollTable.setBorder(BorderFactory.createLineBorder(new Color(226, 232, 240), 1));
+        scrollTable.setBorder(BorderFactory.createLineBorder(new Color(254, 202, 202), 1));
 
         JPanel tabelContainer = new JPanel(new BorderLayout(0, 8));
         tabelContainer.setOpaque(false);
@@ -166,7 +168,7 @@ public class PanelBarang extends JPanel {
     private JLabel buatLabelField(String text) {
         JLabel l = new JLabel(text);
         l.setFont(new Font("Segoe UI", Font.BOLD, 12));
-        l.setForeground(new Color(71, 85, 105));
+        l.setForeground(new Color(127, 29, 29));
         return l;
     }
 

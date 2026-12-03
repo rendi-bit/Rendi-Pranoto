@@ -19,17 +19,18 @@ public class LoginFrom extends javax.swing.JPanel {
     }
 
     private void polesTampilan() {
-        setBackground(new java.awt.Color(241, 245, 249)); // Slate 100 soft background
+        setBackground(new java.awt.Color(254, 242, 242)); // Soft Rose background
+        jLabel1.setText("ADMIN WARUNG");
         jLabel1.setFont(new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 22));
-        jLabel1.setForeground(new java.awt.Color(30, 41, 59)); // Slate 800
+        jLabel1.setForeground(new java.awt.Color(153, 27, 27)); // Deep Crimson
         jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
 
         jLabel2.setFont(new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 12));
-        jLabel2.setForeground(new java.awt.Color(71, 85, 105)); // Slate 600
+        jLabel2.setForeground(new java.awt.Color(127, 29, 29));
         jLabel2.setText("Username");
 
         jLabel3.setFont(new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 12));
-        jLabel3.setForeground(new java.awt.Color(71, 85, 105)); // Slate 600
+        jLabel3.setForeground(new java.awt.Color(127, 29, 29));
         jLabel3.setText("Password");
 
         txtlogin.putClientProperty("JTextField.placeholderText", "Masukkan username...");
@@ -37,10 +38,20 @@ public class LoginFrom extends javax.swing.JPanel {
 
         jButton1.setText("Masuk ke Sistem");
         jButton1.setFont(new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 13));
-        jButton1.setBackground(new java.awt.Color(37, 99, 235)); // Modern Blue Accent
+        jButton1.setBackground(new java.awt.Color(220, 38, 38)); // Crimson Red
         jButton1.setForeground(java.awt.Color.WHITE);
         jButton1.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         jButton1.setFocusPainted(false);
+        jButton1.addMouseListener(new java.awt.event.MouseAdapter() {
+            @Override
+            public void mouseEntered(java.awt.event.MouseEvent e) {
+                jButton1.setBackground(new java.awt.Color(185, 28, 28));
+            }
+            @Override
+            public void mouseExited(java.awt.event.MouseEvent e) {
+                jButton1.setBackground(new java.awt.Color(220, 38, 38));
+            }
+        });
     }
 
     /**
